@@ -1,24 +1,32 @@
 import logo from './logo.svg';
 import './App.css';
+import { BrowserRouter, Route, Routes, NavLink } from 'react-router-dom';
+import RecipeListPage from './pages/RecipeListPage';
+import RecipeDetailPage from './pages/RecipeDetailPage';
+import NotFoundPage from './pages/NotFoundPage';
 
 function App() {
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
+    <BrowserRouter>
+    <header>
+      <nav>
+       <NavLink 
+            to="/" 
+            className={({ isActive }) => isActive ? "active-link" : "link"}
+          >Главная</NavLink>
+           <NavLink 
+            to="/recipes" 
+            className={({ isActive }) => isActive ? "active-link" : "link"}
+          >Рецепты</NavLink>
+          </nav>
+    </header>
+    <Routes>
+      <Route path="/" element={<div>Добро пожаловать в книгу рецептов</div>}/>
+      <Route path="/recipes" element={<RecipeListPage/>}/>
+    <Route path="/recipes/:recipeId" element={<RecipeDetailPage></RecipeDetailPage>}></Route>
+    <Route path="*" element={<NotFoundPage />} />
+    </Routes>
+    </BrowserRouter>
   );
 }
 
